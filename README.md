@@ -61,6 +61,8 @@ The [`migration_guide/`](migration_guide/) folder contains detailed reference do
 
 On Ubuntu 24.04, for example: `sudo apt install python3-venv openjdk-17-jdk-headless`.
 
+If `JAVA_HOME` is set, it must point at the Java 17+ install (for example `export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64`): Spark uses `JAVA_HOME` ahead of the `java` on `PATH`.
+
 ### Installation
 
 Create a virtual environment (Debian/Ubuntu system Python refuses a global `pip install`) and install PySpark with NumPy (needed by `pyspark.ml` in script 05) and pytest (needed for the tests):
