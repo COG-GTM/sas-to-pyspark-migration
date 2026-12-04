@@ -56,18 +56,28 @@ The [`migration_guide/`](migration_guide/) folder contains detailed reference do
 
 ### Prerequisites
 
-- Python 3.8+
-- Java 8 or 11 (required by PySpark)
+- Python 3.11+ (required by PySpark 4.x, which `pip install pyspark` installs)
+- Java 17 or 21 (PySpark 4.x does not start on Java 8 or 11)
+
+On Ubuntu 24.04, for example: `sudo apt install python3-venv openjdk-17-jdk-headless`.
+
+Check that `java -version` reports 17 or 21 (on Ubuntu, `sudo update-alternatives --config java` switches an older default). If `JAVA_HOME` is set, it must point at the Java 17 or 21 install (for example `export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64`): Spark uses `JAVA_HOME` ahead of the `java` on `PATH`.
 
 ### Installation
 
+Create a virtual environment (Debian/Ubuntu system Python refuses a global `pip install`) and install PySpark with NumPy (needed by `pyspark.ml` in script 05) and pytest (needed for the tests):
+
 ```bash
-pip install pyspark
+python3 -m venv .venv
+source .venv/bin/activate
+pip install pyspark numpy pytest
 ```
+
+Run the commands below with the virtual environment active, so `python` is the venv's Python.
 
 ### Running the PySpark Scripts
 
-Each script is self-contained and can be run independently:
+Each script is self-contained and can be run independently. Run them from the repository root: they read `data/home_equity.csv` by a relative path.
 
 ```bash
 # From the repository root directory
