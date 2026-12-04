@@ -61,7 +61,7 @@ The [`migration_guide/`](migration_guide/) folder contains detailed reference do
 
 On Ubuntu 24.04, for example: `sudo apt install python3-venv openjdk-17-jdk-headless`.
 
-If `JAVA_HOME` is set, it must point at the Java 17+ install (for example `export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64`): Spark uses `JAVA_HOME` ahead of the `java` on `PATH`.
+Check that `java -version` reports 17 or 21 (on Ubuntu, `sudo update-alternatives --config java` switches an older default). If `JAVA_HOME` is set, it must point at the Java 17 or 21 install (for example `export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64`): Spark uses `JAVA_HOME` ahead of the `java` on `PATH`.
 
 ### Installation
 
